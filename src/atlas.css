@@ -42,3 +42,6 @@ header p{max-width:none;width:fit-content}@media(min-width:651px){header p{white
  .atlas-page footer{justify-content:center}
  .atlas-page .playground-back:focus-visible{outline:1px dashed #95664f;outline-offset:3px}
 }
+
+/* Phones: the back link is a 17px line of text. An invisible area makes it a 44px target without moving anything. */
+@media(max-width:650px){.atlas-page .playground-back{position:relative}.atlas-page .playground-back::after{content:"";position:absolute;inset:-14px -8px}}
