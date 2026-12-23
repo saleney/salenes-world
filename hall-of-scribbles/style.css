@@ -13,3 +13,9 @@
 .pencils{justify-self:center;justify-content:center}
 
 @media(min-width:651px){.tools{top:50%;transform:translateY(-50%) rotate(-2deg)}}
+
+/* Added 23 Dec 2026: idea button. */
+.idea{display:flex;gap:14px;justify-content:center;align-items:baseline;flex-wrap:wrap;margin:-6px 0 18px;min-height:44px}
+#idea{font:italic 15px 'Spectral', Georgia, serif;background:none;border:0;text-decoration:underline;text-underline-offset:4px;color:#796750;cursor:pointer;min-height:44px;padding:0 4px}
+#idea-text{font:18px 'Spectral', Georgia, serif;color:#5d5243}
+#idea-text:empty{display:none}
