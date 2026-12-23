@@ -1,22 +1,22 @@
 // Stable journal indices 0–4 belong to the original collected words.
 export const woodlandWords = [
-  { hanzi: '雨', pinyin: 'yǔ', meaning: 'rain', effect: 'rain', duration: 4200, scene: "rain! a quick shower." },
-  { hanzi: '鸟', pinyin: 'niǎo', meaning: 'bird', effect: 'bird', duration: 6500, scene: "a bird stops by." },
-  { hanzi: '风', pinyin: 'fēng', meaning: 'wind', effect: 'wind', duration: 3000, scene: "whoosh, there goes a leaf." },
-  { hanzi: '日', pinyin: 'rì', meaning: 'sun', effect: 'sun', duration: 5500, scene: "sun's out. warm." },
-  { hanzi: '月', pinyin: 'yuè', meaning: 'moon', effect: 'moon', duration: 6500, scene: "the moon's out." },
-  { hanzi: '云', pinyin: 'yún', meaning: 'cloud', effect: 'cloud', duration: 6000, scene: "a cloud floats over." },
-  { hanzi: '花', pinyin: 'huā', meaning: 'flower', effect: 'flower', duration: 5000, scene: "a flower opens up." },
-  { hanzi: '树', pinyin: 'shù', meaning: 'tree', effect: 'tree', duration: 6000, scene: "a little tree pops up." },
-  { hanzi: '水', pinyin: 'shuǐ', meaning: 'water', effect: 'water', duration: 4500, scene: "a tiny puddle forms." },
-  { hanzi: '火', pinyin: 'huǒ', meaning: 'fire', effect: 'fire', duration: 4000, scene: "a little fire, crackling." },
-  { hanzi: '叶', pinyin: 'yè', meaning: 'leaf', effect: 'wind', duration: 3000, scene: "a leaf drifts by." },
-  { hanzi: '光', pinyin: 'guāng', meaning: 'light', effect: 'sun', duration: 5000, scene: "everything gets brighter." },
-  { hanzi: '河', pinyin: 'hé', meaning: 'river', effect: 'water', duration: 4500, scene: "a little stream trickles through." },
-  { hanzi: '林', pinyin: 'lín', meaning: 'woods', effect: 'tree', duration: 6000, scene: "more trees!" },
-  { hanzi: '星', pinyin: 'xīng', meaning: 'star', effect: 'star', duration: 6500, scene: "stars! lots of them." },
-  { hanzi: '雪', pinyin: 'xuě', meaning: 'snow', effect: 'snow', duration: 5000, scene: "snow! so quiet." },
-  { hanzi: '山', pinyin: 'shān', meaning: 'mountain', effect: 'mountain', duration: 5500, scene: "a mountain, way back there." },
+  { hanzi: '雨', pinyin: 'yǔ', meaning: 'rain', effect: 'rain', duration: 4200, scene: "Rain! A quick shower." },
+  { hanzi: '鸟', pinyin: 'niǎo', meaning: 'bird', effect: 'bird', duration: 6500, scene: "A bird stops by." },
+  { hanzi: '风', pinyin: 'fēng', meaning: 'wind', effect: 'wind', duration: 3000, scene: "Whoosh, there goes a leaf." },
+  { hanzi: '日', pinyin: 'rì', meaning: 'sun', effect: 'sun', duration: 5500, scene: "Sun's out. Warm." },
+  { hanzi: '月', pinyin: 'yuè', meaning: 'moon', effect: 'moon', duration: 6500, scene: "The moon's out." },
+  { hanzi: '云', pinyin: 'yún', meaning: 'cloud', effect: 'cloud', duration: 6000, scene: "A cloud floats over." },
+  { hanzi: '花', pinyin: 'huā', meaning: 'flower', effect: 'flower', duration: 5000, scene: "A flower opens up." },
+  { hanzi: '树', pinyin: 'shù', meaning: 'tree', effect: 'tree', duration: 6000, scene: "A little tree pops up." },
+  { hanzi: '水', pinyin: 'shuǐ', meaning: 'water', effect: 'water', duration: 4500, scene: "A tiny puddle forms." },
+  { hanzi: '火', pinyin: 'huǒ', meaning: 'fire', effect: 'fire', duration: 4000, scene: "A little fire, crackling." },
+  { hanzi: '叶', pinyin: 'yè', meaning: 'leaf', effect: 'wind', duration: 3000, scene: "A leaf drifts by." },
+  { hanzi: '光', pinyin: 'guāng', meaning: 'light', effect: 'sun', duration: 5000, scene: "Everything gets brighter." },
+  { hanzi: '河', pinyin: 'hé', meaning: 'river', effect: 'water', duration: 4500, scene: "A little stream trickles through." },
+  { hanzi: '林', pinyin: 'lín', meaning: 'woods', effect: 'tree', duration: 6000, scene: "More trees!" },
+  { hanzi: '星', pinyin: 'xīng', meaning: 'star', effect: 'star', duration: 6500, scene: "Stars! Lots of them." },
+  { hanzi: '雪', pinyin: 'xuě', meaning: 'snow', effect: 'snow', duration: 5000, scene: "Snow! So quiet." },
+  { hanzi: '山', pinyin: 'shān', meaning: 'mountain', effect: 'mountain', duration: 5500, scene: "A mountain, way back there." },
 ]
 export function createWordWoods(root, keep, { directMeaning = false } = {}) {
   root.innerHTML = `<div class="woods-top"><p>Drag a tile into the clearing, or tap it.</p><button type="button" id="woods-sound" aria-pressed="false">Sound off</button></div>
@@ -74,7 +74,7 @@ export function createWordWoods(root, keep, { directMeaning = false } = {}) {
   function play() {
     clearTimeout(timer); const word=woodlandWords[selected]
     scene.dataset.effect=''; void scene.offsetWidth; scene.dataset.effect=word.effect
-    status.textContent=directMeaning ? `${word.pinyin} · ${word.meaning}` : word.scene;clack()
+    status.textContent=directMeaning ? `${word.pinyin} · ${word.meaning}\n${word.scene}` : word.scene;clack()
     timer=setTimeout(()=>{scene.dataset.effect=''; if(!directMeaning)status.textContent='The clearing is quiet again.'},word.duration)
   }
   function place(index) {
