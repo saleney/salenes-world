@@ -1,18 +1,13 @@
 import {places,destinations} from '../src/destinations.js';
 document.querySelector('h1').textContent=places.courage.title;
-const discoveries=[
-{note:'The unfinished letter',action:'You do not need to feel ready in order to take one honest step.',points:[[240,220],[310,110],[400,195],[510,100],[580,210]]},
-{note:'The small beginning',action:'Name the smallest version of the brave thing. Make it tiny enough to begin today.',points:[[220,220],[310,190],[380,145],[460,115],[555,90]]},
-{note:'Your own point of view',action:'Try asking: “What would I do if I trusted my own point of view for ten minutes?”',points:[[290,210],[245,135],[350,90],[480,110],[540,200],[410,240],[290,210]]},
-{note:'A hand within reach',action:'Being scared is not a verdict. It might just mean you are standing near something that matters.',points:[[260,130],[340,200],[420,130],[500,200],[580,130]]}
-];
+const discoveries=[{"action": "you don’t have to feel ready.", "points": [[240, 220], [310, 110], [400, 195], [510, 100], [580, 210]]}, {"action": "what’s the tiniest version? do that.", "points": [[220, 220], [310, 190], [380, 145], [460, 115], [555, 90]]}, {"action": "trust yourself for ten minutes. see what happens.", "points": [[290, 210], [245, 135], [350, 90], [480, 110], [540, 200], [410, 240], [290, 210]]}, {"action": "scared just means it matters.", "points": [[260, 130], [340, 200], [420, 130], [500, 200], [580, 130]]}, {"action": "say hi first.", "points": [[220, 170], [260, 145], [340, 110], [400, 205], [480, 120]]}, {"action": "ask the question.", "points": [[220, 90], [360, 105], [500, 100], [520, 200], [580, 165]]}, {"action": "raise your hand.", "points": [[220, 95], [440, 120], [460, 215], [480, 95], [540, 180]]}, {"action": "try the new food.", "points": [[320, 135], [340, 195], [400, 140], [440, 180], [540, 100]]}, {"action": "you can go slow.", "points": [[260, 215], [320, 115], [500, 175], [520, 140], [580, 195]]}, {"action": "brave can be quiet.", "points": [[220, 180], [260, 130], [280, 180], [340, 130], [560, 220], [580, 180]]}, {"action": "it’s ok to be scared and do it anyway.", "points": [[280, 210], [400, 160], [440, 175], [500, 120], [540, 130]]}, {"action": "you did a hard thing.", "points": [[280, 140], [360, 175], [520, 110], [580, 235]]}, {"action": "look how far you came.", "points": [[220, 95], [280, 190], [320, 155], [360, 150], [460, 90], [580, 115]]}, {"action": "it’s ok if it wobbled.", "points": [[220, 205], [240, 100], [360, 145], [500, 90]]}];
 let next=0;const sky=document.querySelector('#constellation');
 document.querySelector('.telescope').addEventListener('click',()=>{
  const item=discoveries[next];next=(next+1)%discoveries.length;
  sky.replaceChildren();const ns='http://www.w3.org/2000/svg';const line=document.createElementNS(ns,'polyline');line.setAttribute('points',item.points.map(p=>p.join(',')).join(' '));line.setAttribute('class','route');sky.append(line);
  item.points.forEach(([x,y],i)=>{const star=document.createElementNS(ns,'path');star.setAttribute('d',`M${x} ${y-5}l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5Z`);star.setAttribute('class','star');star.style.animationDelay=i*.1+'s';sky.append(star)});
  document.querySelector('.annotation').textContent=item.action;
- document.querySelector('.tube').style.transform=`rotate(${[-8,4,-3,8][next]}deg)`;
+ document.querySelector('.tube').style.transform=`rotate(${[-8,4,-3,8][next%4]}deg)`;
 });
 const notebook=document.createElement('script');notebook.src=import.meta.env.BASE_URL+'travel-notebook.js';notebook.onload=()=>window.mountNotebook({base:import.meta.env.BASE_URL,current:'courage',places:destinations.map(p=>({...p,href:p.href?import.meta.env.BASE_URL+p.href:undefined}))});document.head.append(notebook);
 
