@@ -11,7 +11,7 @@
 #woods-toy .woods-tile{position:relative;z-index:2;width:69px;height:91px;border:1px solid #b6ac93;border-radius:6px;background:#f7f0db;border-bottom:10px solid #44695d;box-shadow:3px 4px 0 #b4ac94;touch-action:none;font:44px 'Spectral', Georgia, serif;text-shadow:0 1px #fff,0 -1px #1c3925;transform:rotate(-3deg)}
 #woods-toy .woods-tile:nth-child(2){transform:rotate(3deg);border-bottom-color:#965b44}#woods-toy .woods-tile:nth-child(3){transform:rotate(-1deg);border-bottom-color:#64778a}
 #woods-toy .woods-tile[aria-pressed=true]{outline:1px solid #526249;outline-offset:6px}#woods-toy .woods-tile.dragging{z-index:5;cursor:grabbing}
-.woods-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}.woods-status,.woods-audio{font-size:.72rem;line-height:1.6;text-align:center;min-height:1em}.woods-audio:empty{display:none}
+.woods-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}.woods-status,.woods-audio{font-size:.9rem;line-height:1.6;text-align:center;min-height:1em}.woods-audio:empty{display:none}
 #legacy-words{margin:32px 0 0;border-top:1px solid #b6b6a6;padding-top:14px}#legacy-words summary{cursor:pointer;font-size:.7rem}
 [data-effect=rain] .clearing-rain{opacity:1;animation:woods-rain .65s linear infinite}[data-effect=bird] .clearing-bird{opacity:1;animation:woods-bird 1s ease-out both}[data-effect=wind] .woods-leaves{transform-origin:center top;animation:woods-rustle .6s ease-in-out infinite alternate}[data-effect=wind] .table-leaf{animation:woods-leaf 3s ease-out both}[data-effect=wind] .wind-lines{opacity:1}
 @keyframes woods-rain{from{transform:translate(3px,-16px)}to{transform:translate(-5px,16px)}}@keyframes woods-bird{from{transform:translate(160px,-100px)}to{transform:translate(0,0)}}@keyframes woods-rustle{to{transform:rotate(2deg)}}@keyframes woods-leaf{to{transform:translate(42px,-8px) rotate(5deg)}}
@@ -44,3 +44,16 @@
 .woods-clearing{overflow:visible}.woods-art{border-radius:inherit}
 @media(max-width:600px){.placed-object{left:34%;top:48%;width:25%}#woods-toy .placed-tile{min-height:76px}.placed-tile span{font-size:28px}.placed-tile small{font-size:11px}}
 #woods-toy .woods-keep{position:absolute;left:calc(100% + 8px);top:35%;width:64px;margin:0;font-size:10px;background:#f5efdc}
+
+/* Added 23 Dec 2026: star, snow and mountain for the new tiles. */
+[data-effect=star] .effect-star,[data-effect=mountain] .effect-mountain{opacity:1}
+[data-effect=star] .woods-art{background:#46574f}
+[data-effect=star] .woods-art>path:first-child{fill:#59695f}
+[data-effect=star] .effect-star circle{animation:woods-twinkle 1.6s ease-in-out infinite alternate}
+[data-effect=star] .effect-star circle:nth-child(3n){animation-delay:.5s}
+.clearing-snow{opacity:0}
+[data-effect=snow] .clearing-snow{opacity:1;animation:woods-snow 2.6s linear infinite}
+[data-effect=mountain] .effect-mountain{animation:woods-rise 1.4s ease-out both}
+@keyframes woods-twinkle{from{opacity:.35}to{opacity:1}}
+@keyframes woods-snow{from{transform:translate(4px,-18px)}to{transform:translate(-4px,18px)}}
+@keyframes woods-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}

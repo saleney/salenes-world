@@ -10,12 +10,20 @@ export const woodlandWords = [
   { hanzi: '树', pinyin: 'shù', meaning: 'tree', effect: 'tree', duration: 6000, scene: "a little tree pops up." },
   { hanzi: '水', pinyin: 'shuǐ', meaning: 'water', effect: 'water', duration: 4500, scene: "a tiny puddle forms." },
   { hanzi: '火', pinyin: 'huǒ', meaning: 'fire', effect: 'fire', duration: 4000, scene: "a little fire, crackling." },
+  { hanzi: '叶', pinyin: 'yè', meaning: 'leaf', effect: 'wind', duration: 3000, scene: "a leaf drifts by." },
+  { hanzi: '光', pinyin: 'guāng', meaning: 'light', effect: 'sun', duration: 5000, scene: "everything gets brighter." },
+  { hanzi: '河', pinyin: 'hé', meaning: 'river', effect: 'water', duration: 4500, scene: "a little stream trickles through." },
+  { hanzi: '林', pinyin: 'lín', meaning: 'woods', effect: 'tree', duration: 6000, scene: "more trees!" },
+  { hanzi: '星', pinyin: 'xīng', meaning: 'star', effect: 'star', duration: 6500, scene: "stars! lots of them." },
+  { hanzi: '雪', pinyin: 'xuě', meaning: 'snow', effect: 'snow', duration: 5000, scene: "snow! so quiet." },
+  { hanzi: '山', pinyin: 'shān', meaning: 'mountain', effect: 'mountain', duration: 5500, scene: "a mountain, way back there." },
 ]
 export function createWordWoods(root, keep, { directMeaning = false } = {}) {
   root.innerHTML = `<div class="woods-top"><p>Drag a tile into the clearing, or tap it.</p><button type="button" id="woods-sound" aria-pressed="false">Sound off</button></div>
   <div class="woods-clearing" aria-label="Woodland clearing: place a tile here">
   <svg class="woods-art" viewBox="0 0 720 440" aria-hidden="true">
     <path fill="#e4e6d3" d="M0 0H720V440H0Z"/>
+    <g class="woods-effect effect-mountain"><path fill="#b5bda5" d="M430 232 548 92 690 222Z"/><path fill="#eef0e4" d="m524 120 24-28 27 26-14 7-12-9-12 9Z"/></g>
     <path fill="#c9d0b4" d="M0 238Q180 163 335 227T720 198V440H0Z"/>
     <path fill="#d9d4b7" d="M120 440Q240 230 420 254T720 440Z"/>
     <g class="woods-effect effect-sun"><circle cx="355" cy="85" r="39" fill="#d4ad63"/></g>
@@ -24,6 +32,8 @@ export function createWordWoods(root, keep, { directMeaning = false } = {}) {
     <g class="woods-effect effect-flower" stroke="#53684e" stroke-width="3"><path d="M160 305V247M160 285Q136 261 137 281Q142 294 160 292" fill="none"/><g fill="#b87860"><ellipse cx="160" cy="233" rx="9" ry="15"/><ellipse cx="146" cy="245" rx="15" ry="9"/><ellipse cx="174" cy="245" rx="15" ry="9"/><ellipse cx="160" cy="258" rx="9" ry="15"/><circle cx="160" cy="245" r="7" fill="#dfbd73"/></g></g>
     <g class="woods-effect effect-tree"><path d="M520 298L514 191M517 245L491 219M515 228L544 196" stroke="#796a4e" stroke-width="6" fill="none"/><path fill="#819273" d="M482 230Q457 191 494 180Q482 152 516 145Q546 149 543 174Q579 176 565 210Q554 237 528 224Q501 244 482 230"/></g>
     <g class="woods-effect effect-water" fill="none" stroke="#6e8c91" stroke-width="2"><ellipse cx="378" cy="278" rx="57" ry="15" fill="#a9c0bd"/><ellipse cx="378" cy="276" rx="34" ry="8"/><ellipse cx="378" cy="275" rx="15" ry="4"/></g>
+    <g class="woods-effect effect-star" fill="#f2e8c8"><circle cx="120" cy="30" r="2"/><circle cx="203" cy="67" r="3"/><circle cx="286" cy="104" r="4"/><circle cx="369" cy="141" r="2"/><circle cx="452" cy="58" r="3"/><circle cx="535" cy="95" r="4"/><circle cx="138" cy="132" r="2"/><circle cx="221" cy="49" r="3"/><circle cx="304" cy="86" r="4"/><circle cx="387" cy="123" r="2"/><circle cx="470" cy="40" r="3"/><circle cx="553" cy="77" r="4"/><circle cx="156" cy="114" r="2"/><circle cx="239" cy="31" r="3"/></g>
+    <g class="clearing-snow" fill="#fbfaf4" stroke="#c9cdbf" stroke-width=".6">${Array.from({length:26},(_,i)=>`<circle cx="${130+(i*53)%460}" cy="${30+(i*29)%220}" r="${2+i%3}"/>`).join('')}</g>
     <g class="woods-effect effect-fire"><ellipse cx="387" cy="283" rx="36" ry="10" fill="#a9a28e" stroke="#666957" stroke-width="5"/><path class="woods-flame" fill="#b96e43" d="M373 276Q352 259 378 230Q376 252 388 245Q407 219 397 209Q431 255 401 278Z"/><path fill="#e4b773" d="M381 278Q375 264 390 249Q405 272 394 279Z"/></g>
     <g fill="none" stroke="#67715c" stroke-width="13"><path d="M67 360L89 0M95 156L18 49M84 99L155 9M650 365L626 0M634 113L709 36M629 172L551 54"/></g>
     <g class="woods-leaves" fill="#78886a" stroke="#556b53" stroke-width="1.5"><path d="M0 80Q60 9 111 36Q75 98 0 80M84 121Q126 58 184 79Q152 140 84 121M565 63Q585 1 643 10Q633 67 565 63M635 155Q665 90 720 108Q696 165 635 155"/><path d="M0 180Q29 110 77 140Q64 196 0 180M523 132Q553 73 598 100Q588 149 523 132"/></g>
