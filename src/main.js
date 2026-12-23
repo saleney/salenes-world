@@ -1,5 +1,4 @@
 import * as THREE from 'three'
-import globeTextureUrl from './assets/salene-globe-surface.png'
 import { destinations, places } from './destinations.js'
 import './style.css'
 import { createJournal } from './journal.js'
@@ -53,7 +52,7 @@ destinations.forEach((place, index) => {
   button.dataset.place = place.id
   button.setAttribute('aria-pressed', String(place.id === 'visitor'))
   button.innerHTML = `
-    <span class="place-art" aria-hidden="true"><img src="${place.art}" alt="" /></span>
+    <span class="place-art" aria-hidden="true"></span>
     <span class="place-name">${place.title}</span>
     ${place.tag ? `<span class="place-tag">${place.tag}</span>` : ''}
   `
@@ -316,13 +315,9 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 renderer.outputColorSpace = THREE.SRGBColorSpace
 globeCanvas.append(renderer.domElement)
 
-const texture = new THREE.TextureLoader().load(globeTextureUrl)
-texture.colorSpace = THREE.SRGBColorSpace
-texture.anisotropy = renderer.capabilities.getMaxAnisotropy()
-
 const sphere = new THREE.Mesh(
   new THREE.SphereGeometry(1.55, 64, 64),
-  new THREE.MeshStandardMaterial({ map: texture, roughness: 0.9, metalness: 0 }),
+  new THREE.MeshStandardMaterial({ color: 0x9fb5a4, roughness: 0.9, metalness: 0 }),
 )
 sphere.rotation.y = -0.28
 scene.add(sphere)

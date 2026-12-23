@@ -5,14 +5,9 @@ own marker, title, description, globe position, and opening behavior.
 
 ## The easiest kind of new place
 
-1. Add a landmark image to `src/assets/landmarks/`.
-2. Import it at the top of `src/destinations.js`:
+(Places have no landmark picture any more: the old AI-made pictures were removed on 23 Dec 2026. The map draws each place in code.)
 
-```js
-import moonLibraryArt from './assets/landmarks/moon-library.png'
-```
-
-3. Copy an entry in `destinations` and change the words and coordinates:
+1. Copy an entry in `destinations` and change the words and coordinates:
 
 ```js
 {
@@ -23,7 +18,6 @@ import moonLibraryArt from './assets/landmarks/moon-library.png'
   comingSoon: 'The librarian is still arranging the stars by genre.',
   lat: 12,
   lon: 72,
-  art: moonLibraryArt,
   tag: 'read something strange',
 },
 ```
